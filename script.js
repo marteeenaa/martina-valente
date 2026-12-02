@@ -10,6 +10,54 @@ async function loadProjects() {
     }
 }
 
+async function loadOptimizedImageManifest() {
+    try {
+        const response = await fetch('images/optimized/manifest.json');
+        if (!response.ok) {
+            throw new Error(`HTTP ${response.status}`);
+        }
+        return await response.json();
+    } catch (error) {
+        console.error('Errore nel caricamento del manifest delle immagini ottimizzate:', error);
+        return {};
+    }
+}
+
+let optimizedImageManifest = {};
+
+function configureResponsiveImage(image, source, options = {}) {
+    const metadata = optimizedImageManifest[source];
+    image.alt = options.alt || '';
+    image.loading = options.loading || 'lazy';
+
+    if (options.fetchPriority) {
+        image.fetchPriority = options.fetchPriority;
+    }
+
+    if (!metadata || !metadata.variants) {
+        image.src = source;
+        return;
+    }
+
+    const variants = Object.entries(metadata.variants)
+        .map(([width, path]) => ({ width: Number(width), path }))
+        .sort((a, b) => a.width - b.width);
+    const preferredVariants = variants.filter(variant => variant.width <= 800);
+    const preferredVariant = preferredVariants[preferredVariants.length - 1]
+        || variants[variants.length - 1];
+
+    if (!preferredVariant) {
+        image.src = source;
+        return;
+    }
+
+    image.srcset = variants.map(variant => `${variant.path} ${variant.width}w`).join(', ');
+    image.sizes = options.sizes || '(max-width: 900px) 100vw, calc(100vw - 840px)';
+    image.width = metadata.width;
+    image.height = metadata.height;
+    image.src = preferredVariant.path;
+}
+
 const centralMediaOrder = [
     'radio_1.webp',
     'tesi_2.webp',
@@ -294,7 +342,7 @@ function clearMobileProjectMedia() {
     }
 }
 
-function createMediaElement(source, altText = '') {
+function createMediaElement(source, altText = '', imageIndex = 0) {
     let element;
 
     if (source.endsWith('.mp4') || source.endsWith('.webm') || source.endsWith('.ogg')) {
@@ -308,9 +356,10 @@ function createMediaElement(source, altText = '') {
         element.autoplay = true;
     } else {
         element = document.createElement('img');
-        element.src = source;
-        element.alt = altText;
-        element.loading = 'lazy';
+        configureResponsiveImage(element, source, {
+            alt: altText || `Immagine ${imageIndex + 1}`,
+            sizes: '100vw'
+        });
     }
 
     return element;
@@ -325,12 +374,15 @@ function renderMobileProjectMedia(project = {}) {
 
     mediaContainer.innerHTML = '';
 
-    (project.images || []).forEach(source => {
+    (project.images || []).forEach((source, imageIndex) => {
         if (!hasAllowedExtension(source)) {
             return;
         }
 
-        mediaContainer.appendChild(createMediaElement(source, project.title ? `Immagine per ${project.title}` : ''));
+        const altText = project.title
+            ? `Immagine ${imageIndex + 1} del progetto ${project.title}`
+            : `Immagine ${imageIndex + 1}`;
+        mediaContainer.appendChild(createMediaElement(source, altText, imageIndex));
     });
 
     return mediaContainer.children.length > 0;
@@ -773,14 +825,18 @@ function createRandomLandingImage() {
     const left = Math.max(minLeft, Math.min(100, unclampedLeft));
     const top = Math.max(minTop, Math.min(100, unclampedTop));
 
-    image.src = source;
-    image.alt = '';
     image.className = 'landing-random-image';
     image.style.width = `${width}%`;
     image.style.aspectRatio = `${ratio}`;
     image.style.left = `${left}%`;
     image.style.top = `${top}%`;
     image.style.setProperty('--landing-random-rotation', `${(Math.random() * 20) - 10}deg`);
+    configureResponsiveImage(image, source, {
+        alt: '',
+        sizes: '(max-width: 900px) 100vw, 65vw',
+        loading: container.children.length === 0 ? 'eager' : 'lazy',
+        fetchPriority: container.children.length === 0 ? 'high' : undefined
+    });
 
     container.appendChild(image);
     document.body.classList.add('landing-random-has-images');
@@ -944,8 +1000,12 @@ function populateImages(projects, orderedProjectIndexes = []) {
                 element.playsInline = true;
             } else {
                 element = document.createElement('img');
-                element.src = imageSrc;
-                element.alt = project.title ? `Immagine per ${project.title}` : `Immagine ${getMediaFileName(imageSrc)}`;
+                const altText = project.title
+                    ? `Immagine ${imageIndex + 1} del progetto ${project.title}`
+                    : `Immagine ${getMediaFileName(imageSrc)}`;
+                configureResponsiveImage(element, imageSrc, {
+                    alt: altText
+                });
             }
 
             element.dataset.projectIndex = projectIndex;
@@ -1210,7 +1270,11 @@ function bindScrollActivatedVideos() {
 
 // Inizializza il sito
 async function init() {
-    const projects = await loadProjects();
+    const [projects, imageManifest] = await Promise.all([
+        loadProjects(),
+        loadOptimizedImageManifest()
+    ]);
+    optimizedImageManifest = imageManifest;
     if (projects.length > 0) {
         const landingMenuLines = getLandingMenuLines();
         bindMobileOverlayEvents(projects, landingMenuLines);
