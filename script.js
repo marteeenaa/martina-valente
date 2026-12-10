@@ -338,8 +338,20 @@ function clearMobileProjectMedia() {
     const mediaContainer = document.getElementById('mobile-project-media');
 
     if (mediaContainer) {
+        mediaContainer.querySelectorAll('video').forEach(video => {
+            scrollActivatedVideoObserver?.unobserve(video);
+            pauseAndMuteVideo(video);
+        });
         mediaContainer.innerHTML = '';
     }
+}
+
+function configureVideoElement(video, source) {
+    video.src = source;
+    video.poster = source.replace(/\.mp4$/i, '.poster.webp');
+    video.preload = 'none';
+    video.playsInline = true;
+    video.loop = true;
 }
 
 function createMediaElement(source, altText = '', imageIndex = 0) {
@@ -347,13 +359,9 @@ function createMediaElement(source, altText = '', imageIndex = 0) {
 
     if (source.endsWith('.mp4') || source.endsWith('.webm') || source.endsWith('.ogg')) {
         element = document.createElement('video');
-        element.src = source;
+        configureVideoElement(element, source);
         element.controls = true;
         element.muted = true;
-        element.playsInline = true;
-        element.preload = 'metadata';
-        element.loop = true;
-        element.autoplay = true;
     } else {
         element = document.createElement('img');
         configureResponsiveImage(element, source, {
@@ -427,6 +435,7 @@ function openMobileProjectOverlay(content = {}) {
     }
 
     overlay.classList.add('is-open');
+    bindScrollActivatedVideos(document.getElementById('mobile-project-media'));
     overlay.setAttribute('aria-hidden', 'false');
     if (closeButton) {
         closeButton.hidden = false;
@@ -992,12 +1001,9 @@ function populateImages(projects, orderedProjectIndexes = []) {
             let element;
             if (imageSrc.endsWith('.mp4') || imageSrc.endsWith('.webm') || imageSrc.endsWith('.ogg')) {
                 element = document.createElement('video');
-                element.src = imageSrc;
+                configureVideoElement(element, imageSrc);
                 element.controls = false;
                 element.muted = true;
-                element.loop = true;
-                element.autoplay = true;
-                element.playsInline = true;
             } else {
                 element = document.createElement('img');
                 const altText = project.title
@@ -1209,13 +1215,15 @@ function pauseAndMuteVideo(video) {
     video.muted = true;
 }
 
+let scrollActivatedVideoObserver = null;
+
 async function playVideoWithSound(video) {
     if (!video) {
         return;
     }
 
     // Ferma eventuali altri video attivi prima di avviarne uno nuovo.
-    document.querySelectorAll('#images-container video').forEach(otherVideo => {
+    document.querySelectorAll('video').forEach(otherVideo => {
         if (otherVideo !== video) {
             pauseAndMuteVideo(otherVideo);
         }
@@ -1238,33 +1246,53 @@ async function playVideoWithSound(video) {
     }
 }
 
-function bindScrollActivatedVideos() {
-    const imagesColumn = document.getElementById('images-column');
-    const videos = document.querySelectorAll('#images-container video');
+function playVideoMuted(video) {
+    document.querySelectorAll('video').forEach(otherVideo => {
+        if (otherVideo !== video) {
+            pauseAndMuteVideo(otherVideo);
+        }
+    });
 
-    if (!imagesColumn || videos.length === 0) {
+    video.muted = true;
+    video.play().catch(error => {
+        if (error.name !== 'AbortError') {
+            console.error('Impossibile avviare il video visibile:', error);
+        }
+        pauseAndMuteVideo(video);
+    });
+}
+
+function bindScrollActivatedVideos(container = document) {
+    const videos = container.querySelectorAll('video');
+
+    if (videos.length === 0) {
         return;
     }
 
-    const observer = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            const video = entry.target;
+    if (!scrollActivatedVideoObserver) {
+        scrollActivatedVideoObserver = new IntersectionObserver(entries => {
+            entries.forEach(entry => {
+                const video = entry.target;
 
-            if (entry.isIntersecting) {
-                playVideoWithSound(video);
-            } else {
-                pauseAndMuteVideo(video);
-            }
+                if (entry.isIntersecting) {
+                    if (video.closest('#mobile-project-media')) {
+                        playVideoMuted(video);
+                    } else {
+                        playVideoWithSound(video);
+                    }
+                } else {
+                    pauseAndMuteVideo(video);
+                }
+            });
+        }, {
+            threshold: 0.01
         });
-    }, {
-        root: imagesColumn,
-        threshold: 0.6
-    });
+    }
 
     videos.forEach(video => {
         video.playsInline = true;
-        video.preload = 'metadata';
-        observer.observe(video);
+        video.preload = 'none';
+        scrollActivatedVideoObserver.observe(video);
     });
 }
 

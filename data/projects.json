@@ -7,10 +7,10 @@
                 "images/gurz_1b.webp",
                 "images/gurz_2.webp",
                 "images/gurz_3.webp",
-                "images/gurz_4.mp4",
+                "images/optimized/gurz_4.mp4",
                 "images/gurz_5.webp",
                 "images/gurz_6.webp",
-                "images/gurz_video7.mp4"
+                "images/optimized/gurz_video7.mp4"
             ],
             "description": "Terrain Gurzelen Vol. 1 is an 860-page multilingual volume (French, German, and English) that documents, through texts and images, the temporary use of the former football stadium in Biel/Bienne (CH). Built in 1950, closed in 2015, and slated for demolition, the stadium was reopened in 2017 when the city entrusted its management to an association for a temporary use project.\n\nSpanning an area of over 24,000 m2, more than 60 social, artistic, and cultural initiatives took place, using the space as a site for experimentation and gathering.\n\nThe book brings together over 250 contributions, including texts, poems, essays, visual works, photographs, and archival materials. The volume combines documentation, testimonies, and visual materials related to this collective experience.\n\n\n\ncurated by Roman Luterbacher, Marc Tadorian and Emmanuel Crivelli (Dual Room)"
             },
@@ -50,7 +50,7 @@
         {
             "title": "Mapping Body",
             "date": "2025",
-            "images": ["images/mappingbody_1.mp4", "images/mappingbody_2.gif", "images/mappingbody_3.mp4"],
+            "images": ["images/optimized/mappingbody_1.mp4", "images/mappingbody_2.gif", "images/optimized/mappingbody_3.mp4"],
             "description": "Mapping Body is an audio-visual project documenting my emotional and physical journey from my home to ISIA. Using four cameras and three microphones, it creates a multisensory representation of the journey, combining movement, sound, and space.\n\nThe project begins at home, where the cameras are positioned on my chest, both hands, and one foot to record different perspectives of my body in motion and the surrounding environment. At the same time, three microphones capture my breathing, footsteps, and the ambient sounds encountered along the way.\nDuring the journey, these visual and audio recordings are combined to explore the relationship between my body and the urban landscape, revealing how movement shapes sensory experience. Once at ISIA, the collected material is processed into an immersive audio-visual installation, where visitors can navigate between different viewpoints while listening to the sounds accompanying the journey."
         },
         {
@@ -78,7 +78,7 @@
                 "images/radio_8.webp",
                 "images/radio_9.webp",
                 "images/radio_10.webp",
-                "images/radio_book_a.mp4",
+                "images/optimized/radio_book_a.mp4",
                 "images/radio_cbook_1.webp",
                 "images/radio_cbook_2.webp",
                 "images/radio_z11.webp"
@@ -88,19 +88,19 @@
         {
             "title": "Deviante",
             "date": "2024",
-            "images": ["images/deviante_1.webp", "images/deviante_2.gif", "images/deviante_3.webp", "images/deviante_issue00.mp4", "images/deviante_4.webp", "images/deviante_5.webp"],
+            "images": ["images/deviante_1.webp", "images/deviante_2.gif", "images/deviante_3.webp", "images/optimized/deviante_issue00.mp4", "images/deviante_4.webp", "images/deviante_5.webp"],
             "description": "Deviante is the first issue of a magazine that questions the notion of the norm from a utopian perspective, experimenting with new visual languages. The first article, Open chat gone wrong, is a graphic and photographic story depicting a conversation between a user inhabiting this dystopian future world and a user from the past.\n\nThrough the reading of this chat and the photographs, it is possible to retrace the features of this future: a return to the feudal system where from the privatisation of technology and the internet we pass, as has already happened, to the privatisation of lands and feuds.\n\n\n\nw/ Alice Teodorani"
         },
         {
             "title": "the trompette à manège plays again...",
             "date": "2025",
-            "images": ["images/JIM_1.webp", "images/JIM_3.webp", "images/trompette.mp4"],
+            "images": ["images/JIM_1.webp", "images/JIM_3.webp", "images/optimized/trompette.mp4"],
             "description": "\"The trompette à manège plays again…\" is a project developed during a week-long Summer After School organized by Jim Fontana Studio on the island of Ouessant, in Brittany.\n\nThe idea emerged from the discovery of the Trompette à manège of Porz Aziou, a fog signal installed in 1866 near Pointe de Pern to warn ships during the frequent dense fogs that made this area of the Atlantic particularly dangerous.\n\nThe video documents the outcome of a performance held where the remains of the original structure still stand today. For one minute, a group of people collectively recreates the rhythm of the warning signal using beer bottles as instruments: approximately three seconds of sound followed by eight seconds of silence, reproducing the acoustic pattern that ships would hear while approaching that part of the coast.\n\nEach bottle used during the performance also featured a custom label placed over the original beer label, displaying the date and title of the performance itself.\n\n\n\nw/ Agnese Pozzobon"
         },
         {
             "title": "Aradia",
             "date": "2023",
-            "images": ["images/ARADIA_1.mp4", "images/ARADIA_nero.webp", "images/ARADIA_2.gif", "images/ARADIA_3.webp", "images/ARADIA_4.gif", "images/ARADIA_5.webp"],
+            "images": ["images/optimized/ARADIA_1.mp4", "images/ARADIA_nero.webp", "images/ARADIA_2.gif", "images/ARADIA_3.webp", "images/ARADIA_4.gif", "images/ARADIA_5.webp"],
             "description": "Aradia is an imaginary festival dedicated to the mythological figure of Aradia, known as the first witch in history, sent to the Earth to teach the benefits and powers of magic to the peasant women so that they could fight the oppression of the richer and stronger. We designed a three days festival filled with participatory non-oppressive practices that are instead based on listening and sharing. These are divided into three areas: discovery of the place, discovery of the self, discovery of the community.\n\nThe visual identity plays with objects from folk traditions, symbols of a simpler way of living, and with the number three, which not only has a strong symbology but it also recurs in the number of areas the event is organized.\n\n\n\nw/ Agnese Pozzobon, Roberta Antinolfi, Corinne Carlin"
         }
     ]
